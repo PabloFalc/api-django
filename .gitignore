@@ -1,0 +1,6 @@
+.env
+Teste Técnico_ Backend (Estágio) - SEPLAN-PI.pdf
+venv/
+*.pyc
+__pycache__/
+db.sqlite3
