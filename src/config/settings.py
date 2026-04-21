@@ -47,7 +47,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "api.wsgi.application"
+WSGI_APPLICATION = "src.config.wsgi.application"
 
 DATABASES = {"default": env.DATABASE_URL}
 
