@@ -1,48 +1,50 @@
-from ninja import Router
+from ninja import Router, Status
 from ninja.errors import HttpError
 
+from src.core.types.http_error_schema import ErrorShema
 from src.core.types.route_entry import RouteEntry
-from src.modules.cidades.models import Cidades
-from src.modules.territorios.models import Territorios
 
 from .models import Territorios
 from .schemas import TerritorioCreate, TerritorioOut, TerritorioUpdate
 
 router = Router()
 
-territoriosRoute = RouteEntry(prefix="/territorios", router=router, tags=["territorio"])
+territoriosRoute = RouteEntry(
+    prefix="/territorios", router=router, tags=["territorios"]
+)
 
 
-@router.post("/", response=TerritorioOut)
+@router.post("/", response={201: TerritorioOut, 404: ErrorShema})
 def create(request, payload: TerritorioCreate):
 
-    cidade = None
-    if payload.cidade:
-        cidade = Cidades.objects.filter(codigo_ibge=payload.cidade).first()
+    territorio = Territorios.objects.create(name=payload.name)
 
-        if not cidade:
-            raise HttpError(404, "Cidade não encontrada")
+    return Status(201, territorio)
 
-    territorio = Territorios.objects.create(name=payload.name, cidade=cidade)
+
+@router.get("/{id}", response={200: TerritorioOut, 404: ErrorShema})
+def get_one(request, id: int):
+
+    territorio = Territorios.objects.filter(id=id).first()
+
+    if not territorio:
+        raise HttpError(404, "Território não encontrado")
 
     return territorio
 
 
 @router.get("/", response=list[TerritorioOut])
-def list_all(request, name: str = None, cidade_id: int = None):
+def list_all(request, name: str = None):
 
-    query = Territorios.objects.select_related("cidade").all()
+    query = Territorios.objects.all()
 
     if name:
         query = query.filter(name__icontains=name)
 
-    if cidade_id:
-        query = query.filter(cidade_id=cidade_id)
-
     return query
 
 
-@router.put("/{id}", response=TerritorioOut)
+@router.put("/{id}", response={200: TerritorioOut, 404: ErrorShema})
 def update(request, id: int, payload: TerritorioUpdate):
 
     territorio = Territorios.objects.filter(id=id).first()
@@ -53,19 +55,11 @@ def update(request, id: int, payload: TerritorioUpdate):
     if payload.name is not None:
         territorio.name = payload.name
 
-    if payload.cidade is not None:
-        cidade = Cidades.objects.filter(id=payload.cidade).first()
-
-        if not cidade:
-            raise HttpError(404, "Cidade não encontrada")
-
-        territorio.cidade = cidade
-
     territorio.save()
     return territorio
 
 
-@router.delete("/{id}")
+@router.delete("/{id}", response={204: None, 404: ErrorShema})
 def delete(request, id: int):
 
     territorio = Territorios.objects.filter(id=id).first()
@@ -75,4 +69,4 @@ def delete(request, id: int):
 
     territorio.delete()
 
-    return
+    return Status(204, None)

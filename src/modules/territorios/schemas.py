@@ -1,11 +1,14 @@
-from ninja.orm import create_schema
+from ninja import Schema
 
-from .models import Territorios
 
-TerritorioOut = create_schema(Territorios)
+class TerritorioOut(Schema):
+    id: int
+    name: str | None = None
 
-TerritorioCreate = create_schema(Territorios, fields=["name", "cidade"])
 
-TerritorioUpdate = create_schema(
-    Territorios, fields=["name", "cidade"], optional_fields=["name", "cidade"]
-)
+class TerritorioCreate(Schema):
+    name: str
+
+
+class TerritorioUpdate(Schema):
+    name: str | None = None

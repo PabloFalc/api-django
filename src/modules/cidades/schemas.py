@@ -1,11 +1,20 @@
-from ninja.orm import create_schema
+from ninja import Schema
 
-from .models import Cidades
+from src.modules.territorios.schemas import TerritorioOut
 
-CidadeOut = create_schema(Cidades)
 
-CidadeCreate = create_schema(Cidades, fields=["codigo_ibge", "nome"])
+class CidadeOut(Schema):
+    codigo_ibge: int
+    nome: str
+    territorio: TerritorioOut | None = None
 
-CidadeUpdate = create_schema(
-    Cidades, fields=["codigo_ibge", "nome"], optional_fields=["codigo_ibge", "nome"]
-)
+
+class CidadeCreate(Schema):
+    codigo_ibge: int
+    nome: str
+    territorio_id: int | None = None
+
+
+class CidadeUpdate(Schema):
+    nome: str | None = None
+    territorio_id: int | None = None
