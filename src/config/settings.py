@@ -10,6 +10,10 @@ DEBUG = env.DEBUG
 
 ALLOWED_HOSTS = env.ALLOWED_HOSTS
 
+if not env.CORS_ORIGIN:
+    CORS_ALLOW_ALL_ORIGINS = True
+else:
+    CORS_ALLOWED_ORIGINS = env.CORS_ORIGIN
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -17,7 +21,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "src.modules.cidades",
+    "src.modules.cidades.apps.CidadesConfig",
+    "src.modules.territorios.apps.TerritoriosConfig",
 ]
 
 MIDDLEWARE = [
@@ -47,7 +52,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "api.wsgi.application"
+WSGI_APPLICATION = "src.config.wsgi.application"
 
 DATABASES = {"default": env.DATABASE_URL}
 

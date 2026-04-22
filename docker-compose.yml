@@ -1,10 +1,10 @@
 services:
   postgres:
     image: postgres:17
-    container_name: backend-pg
+    container_name: django-database-pg
     environment:
       POSTGRES_USER: docker
       POSTGRES_PASSWORD: docker
-      POSTGRES_DB: backend-pg
+      POSTGRES_DB: django-database-pg
     ports:
       - "5432:5432"
