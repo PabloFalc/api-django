@@ -10,6 +10,10 @@ DEBUG = env.DEBUG
 
 ALLOWED_HOSTS = env.ALLOWED_HOSTS
 
+if not env.CORS_ORIGIN:
+    CORS_ALLOW_ALL_ORIGINS = True
+else:
+    CORS_ALLOWED_ORIGINS = env.CORS_ORIGIN
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",

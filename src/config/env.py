@@ -26,7 +26,7 @@ class Env:
     PORT = envParser("PORT")
     HOST = envParser("HOST")
     ALLOWED_HOSTS = envParser("ALLOWED_HOSTS")
-    CORS_ORIGIN = envParser("CORS_ORIGIN")
+    CORS_ORIGIN = envParser.list("CORS_ORIGIN", default=[])
     DATABASE_URL = envParser.db_url("DATABASE_URL")
     SECRET_KEY = envParser.str("SECRET_KEY")
 
