@@ -17,8 +17,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "src.modules.cidades",
-    "src.modules.territorios",
+    "src.modules.cidades.apps.CidadesConfig",
+    "src.modules.territorios.apps.TerritoriosConfig",
 ]
 
 MIDDLEWARE = [
